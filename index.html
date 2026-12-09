@@ -1,239 +1,412 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>It's S.A.D. but true | Dividing Practices</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>It’s S.A.D. but true?</title>
+<meta name="claude:search" content="Interactive web version of a student exhibit about how schools read a child's distress at separation from a parent. Visitors guess which of three doors a school picks (naughty, just a phase, needs a referral), open each door to see the evidence behind it, and cast a private vote on who should decide. Works like an interactive poster or explainer, with a source list that shows which sources are Indian.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Londrina+Solid:wght@400;900&display=swap">
 <style>
+/* Layout: one centred column on a navy field. Hero, then the story runs moment, three doors, argument, poll, sources. */
 :root {
-  --ink:#263746; --pink:#f1d5d9; --yellow:#f5e2b9;
-  --green:#d5e4d9; --purple:#e4dced; --cream:#fffaf1;
-  --muted:#66727a;
+  --bg: #13224a;
+  --panel: #1c2f60;
+  --ink: #f2efe4;
+  --ink-2: #bcc4dc;
+  --line: #38508a;
+  --accent: #f08a3c;
+  --accent-ink: #1b1208;
+  --d1: #f08a3c; --d1-ink: #1b1208;
+  --d2: #c4c1ea; --d2-ink: #241a44;
+  --d3: #e4e7d6; --d3-ink: #17224a;
+  --room-a: #0b1530; --room-b: #2b3f78;
+  --glow: rgba(255, 210, 122, 0.5);
+  --tex: rgba(255, 255, 255, 0.03);
+  --focus: #ffd27a;
+  --display: "Londrina Solid", "Arial Narrow", Impact, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
 }
-* {box-sizing:border-box}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f2ea; --panel: #ffffff; --ink: #14234a; --ink-2: #47537a; --line: #c9cedd;
+    --accent: #b84a0b; --accent-ink: #ffffff;
+    --d1: #b84a0b; --d1-ink: #ffffff; --d2: #5b4a9e; --d2-ink: #ffffff; --d3: #14234a; --d3-ink: #f2efe4;
+    --room-a: #e3e6f1; --room-b: #fff7e6; --glow: rgba(240, 160, 60, 0.45);
+    --tex: rgba(20, 35, 74, 0.035); --focus: #0b57d0;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f4f2ea; --panel: #ffffff; --ink: #14234a; --ink-2: #47537a; --line: #c9cedd;
+  --accent: #b84a0b; --accent-ink: #ffffff;
+  --d1: #b84a0b; --d1-ink: #ffffff; --d2: #5b4a9e; --d2-ink: #ffffff; --d3: #14234a; --d3-ink: #f2efe4;
+  --room-a: #e3e6f1; --room-b: #fff7e6; --glow: rgba(240, 160, 60, 0.45);
+  --tex: rgba(20, 35, 74, 0.035); --focus: #0b57d0;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
 body {
-  margin:0; background:var(--cream); color:var(--ink);
-  font-family:Arial, sans-serif; line-height:1.65;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, var(--tex) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, var(--tex) 0 1px, transparent 1px 4px);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.6;
 }
-header {
-  padding:65px 22px 48px; text-align:center;
-  background:linear-gradient(135deg,#f4dedc,#f7e9ca,#dce9df);
+.wrap {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vw, 4rem);
 }
-header .eyebrow {
-  text-transform:uppercase; letter-spacing:3px;
-  font-size:12px; font-weight:bold;
-}
-h1 {font-size:clamp(38px,8vw,76px); line-height:1.05; margin:18px 0}
-header p {font-size:clamp(18px,3vw,25px); font-style:italic}
-header .intro {max-width:720px; margin:25px auto 0}
-main {max-width:1050px; margin:auto; padding:25px 18px}
-h2 {font-size:25px; line-height:1.2; margin:0 0 12px}
-h3 {font-size:17px; margin:18px 0 5px}
-p {margin:8px 0}
-.small {font-size:13px;color:var(--muted)}
-.panel {
-  border-radius:19px; padding:25px; margin:20px 0;
-  border:1px solid #e6ded3;
-}
-.green {background:var(--green)}
-.yellow {background:var(--yellow)}
-.pink {background:var(--pink)}
-.purple {background:var(--purple)}
-.white {background:#fff}
-.tag {
-  display:inline-block; font-size:12px; font-weight:bold;
-  letter-spacing:1px; background:#ffffffa8;
-  border-radius:20px; padding:5px 11px; margin-bottom:10px;
-}
-.doors,.grid,.stats,.evidence {
-  display:grid; grid-template-columns:repeat(3,1fr); gap:13px;
-}
-.door,.stat,.evidence div {
-  background:#ffffffa8; border-radius:14px; padding:17px;
-}
-.door strong {font-size:25px;display:block}
-.number {font-size:12px;font-weight:bold;letter-spacing:1px}
-.stats {grid-template-columns:repeat(4,1fr);text-align:center}
-.stat strong {font-size:35px;color:#a45d6b;display:block}
-.two {display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.evidence {grid-template-columns:repeat(4,1fr)}
-.evidence strong {display:block;margin-bottom:7px}
-.callout {
-  background:#fff8f0; border-left:5px solid #bd8a8c;
-  padding:15px 18px; border-radius:8px; margin-top:18px;
-}
-.poll button {
-  border:1px solid #b8aab4; border-radius:30px;
-  background:#fff; color:var(--ink); padding:11px 17px;
-  margin:5px; cursor:pointer; font-size:14px;
-}
-.poll button:hover,.poll button:focus {background:var(--purple)}
-#thanks {font-weight:bold;margin-top:12px}
-footer {text-align:center;padding:30px 18px;background:#e9e1d8}
-a {color:#425e70}
-@media(max-width:650px) {
- .doors,.grid,.stats {grid-template-columns:repeat(2,1fr)}
- .two {grid-template-columns:1fr}
- .evidence {grid-template-columns:repeat(2,1fr)}
- .panel {padding:19px}
-}
-@media(max-width:390px) {
- .doors,.stats {grid-template-columns:1fr}
-}
+.wrap > * { min-width: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 900; margin: 0; text-wrap: balance; line-height: 1; }
+h1 { font-size: clamp(3rem, 11vw, 6rem); text-transform: uppercase; letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h3 { font-size: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-2); margin: 0 0 0.75rem; }
+.sub { font-family: var(--display); font-size: clamp(1.3rem, 3.6vw, 1.8rem); font-weight: 400; margin-top: 0.75rem; max-width: 30ch; text-wrap: balance; }
+.muted { color: var(--ink-2); font-size: 0.9rem; }
+
+.question { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem 1.25rem; margin-top: 1.75rem; display: grid; gap: 0.4rem; }
+.question strong { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+.question p { font-style: italic; font-size: 1.1rem; }
+
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+.lede { font-size: 1.1rem; }
+
+/* chips for source tags */
+.chip { display: inline-flex; align-items: center; padding: 0 0.5rem; min-height: 1.5rem; font-size: 0.8rem; font-weight: 700; border: 1.5px solid var(--ink-2); border-radius: 3px; color: var(--ink-2); white-space: nowrap; }
+.chip.in { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* figures from the UK survey */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.figures li { border-top: 2px solid var(--line); padding-top: 0.5rem; }
+.figures b { display: block; font-family: var(--display); font-size: 2.4rem; line-height: 1; color: var(--accent); font-weight: 900; font-variant-numeric: tabular-nums; }
+.figures span { font-size: 0.9rem; color: var(--ink-2); }
+.made { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.35rem 1rem; margin: 0; }
+.made dt { font-weight: 700; }
+.made dd { margin: 0; }
+
+/* doors */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 2.5vw, 1.5rem); }
+.door { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: center; cursor: pointer; display: block; width: 100%; min-width: 0; }
+.door--1 { --d: var(--d1); --d-ink: var(--d1-ink); }
+.door--2 { --d: var(--d2); --d-ink: var(--d2-ink); }
+.door--3 { --d: var(--d3); --d-ink: var(--d3-ink); }
+.door__stage { position: relative; display: block; aspect-ratio: 3 / 4.4; max-width: 100%; perspective: 900px; }
+.door__room { position: absolute; inset: 0; border-radius: 6px 6px 0 0; background: radial-gradient(ellipse at 30% 62%, var(--glow), transparent 62%), linear-gradient(180deg, var(--room-a), var(--room-b)); box-shadow: inset 0 0 0 3px var(--line); }
+.door__room::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: var(--line); opacity: 0.5; }
+.door__leaf { position: absolute; inset: 0; border-radius: 6px 6px 0 0; background: var(--d); color: var(--d-ink); display: flex; align-items: center; justify-content: center; padding: 0.5rem 0.9rem 0.5rem 0.5rem; transform-origin: 0 50%; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); backface-visibility: hidden; box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.14); }
+.door__leaf::before { content: ""; position: absolute; inset: 0.55rem; border: 2px solid currentColor; opacity: 0.3; border-radius: 3px; pointer-events: none; }
+.door__leaf::after { content: ""; position: absolute; right: 0.6rem; top: 54%; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: currentColor; opacity: 0.85; }
+.door__label { position: relative; font-family: var(--display); font-weight: 900; font-size: clamp(1.05rem, 4.2vw, 1.9rem); line-height: 1.05; text-wrap: balance; }
+.door[aria-expanded="true"] .door__leaf { transform: rotateY(-72deg); }
+.door__cap { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-2); }
+.pill { display: inline-block; padding: 0 0.6rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.78rem; font-weight: 700; }
+.door:hover .door__label { text-decoration: underline; text-underline-offset: 4px; }
+
+.hint { color: var(--ink-2); min-height: 1.6em; }
+.behind { display: grid; gap: 1rem; }
+.empty { border: 1px dashed var(--line); border-radius: 4px; padding: 1rem 1.25rem; color: var(--ink-2); }
+.evidence { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem 1.25rem; display: grid; gap: 0.75rem; }
+.evidence h3::before { content: ""; width: 0.9rem; height: 0.9rem; background: var(--d); flex: none; }
+.cant { font-size: 0.9rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 0.6rem; }
+.cant b { color: var(--ink); }
+.wrapup { border: 2px solid var(--accent); border-radius: 4px; padding: 1.1rem 1.25rem; display: grid; gap: 0.6rem; }
+.btn { appearance: none; font: inherit; font-weight: 700; color: var(--ink); background: none; border: 2px solid var(--line); border-radius: 4px; padding: 0.45rem 0.9rem; min-height: 44px; cursor: pointer; justify-self: start; }
+.btn:hover { border-color: var(--ink-2); }
+
+/* argument and strength */
+.strength { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.strength li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.25rem 1rem; align-items: start; }
+.level { font-weight: 700; display: flex; align-items: center; gap: 0.35rem; }
+.pips { display: inline-flex; gap: 3px; }
+.pips i { width: 0.55rem; height: 0.55rem; border: 1.5px solid var(--accent); border-radius: 50%; display: block; }
+.pips i.on { background: var(--accent); }
+
+/* poll */
+.choices { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.choice { appearance: none; font: inherit; font-weight: 700; color: var(--ink); background: none; border: 2px solid var(--line); border-radius: 999px; padding: 0.5rem 1.2rem; min-height: 44px; cursor: pointer; }
+.choice:hover { border-color: var(--ink-2); }
+.choice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pollnote { display: grid; gap: 0.6rem; }
+
+/* sources */
+.srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.srcs li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.25rem 0.9rem; align-items: start; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+.srcs small { display: block; color: var(--ink-2); font-size: 0.85rem; }
+.note { font-size: 0.9rem; color: var(--ink-2); border-left: 3px solid var(--line); padding-left: 0.9rem; }
+footer { font-size: 0.85rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: 0.25rem; }
+
+@media (prefers-reduced-motion: reduce) { .door__leaf { transition: none; } }
+@media (max-width: 480px) { .made { grid-template-columns: 1fr; } .made dd { margin-bottom: 0.4rem; } }
 </style>
-</head>
-<body>
 
-<header>
-  <div class="eyebrow">An exploration of mental health, schools and labels</div>
-  <h1>DIVIDING<br>PRACTICES</h1>
-  <p>Who decides it's “just a phase”?</p>
-  <div class="intro">
-    A child cries, clings to their parent and struggles to enter school.
-    But how is this behaviour understood?
-  </div>
-</header>
-
-<main>
-
-<section class="panel white">
-  <span class="tag">THE THREE INTERPRETATIONS</span>
-  <div class="doors">
-    <div class="door" style="background:var(--pink)">
-      <strong>01</strong><h3>Bad behaviour</h3>
-      “The child is being difficult.”
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Dividing Practices</p>
+    <h1>It’s S.A.D. but true?</h1>
+    <p class="sub">Who decides when a child’s distress at leaving home is S.A.D.?</p>
+    <div class="question">
+      <strong>Our question</strong>
+      <p>How do schools decide whether a child’s distress at separation from a parent is misbehaviour, a developmental phase, or a mental health concern that needs referral?</p>
+      <span class="muted">S.A.D. stands for separation anxiety disorder.</span>
     </div>
-    <div class="door" style="background:var(--yellow)">
-      <strong>02</strong><h3>A phase</h3>
-      “They will grow out of it.”
+  </header>
+
+  <section aria-labelledby="h-moment">
+    <h2 id="h-moment">What it was like on the line</h2>
+    <p class="lede">A mother in Canada wrote about her toddler’s return to nursery after a winter break (S4). Her child, who has cerebral palsy, cried and would not play during floor time. The teacher worked out that the child felt unsafe lying down while the other children moved around. An adult stayed close, and activities were arranged so she could take part.</p>
+    <p>The year before, the family had left a programme that was not inclusive. The post does not say the child had separation anxiety. We use it to show what changes when a school reads distress as a need.</p>
+    <p><span class="chip">S4</span> <span class="muted">Canada, 2014</span></p>
+    <p>Elsewhere, a UK parent campaign group reports survey results from parents whose children struggle to attend school (S5).</p>
+    <ul class="figures">
+      <li><b>60%</b><span>of parents said parenting was blamed</span></li>
+      <li><b>43%</b><span>were encouraged to force attendance</span></li>
+      <li><b>96%</b><span>said forcing attendance did not help or made things worse</span></li>
+    </ul>
+    <dl class="made">
+      <dt>Possible</dt><dd>Staying and taking part (S4).</dd>
+      <dt>Countable</dt><dd>As an “unauthorised absence”. In the UK, 29% of absences were logged that way (S5).</dd>
+      <dt>Named</dt><dd>As “school refusal”, which implies a choice (S5).</dd>
+      <dt>Hard to get</dt><dd>An authorised absence. 60% of parents called it difficult or extremely difficult (S5).</dd>
+    </dl>
+    <p class="muted">S5 is a UK advocacy source. The survey’s year and sample are not shown.</p>
+  </section>
+
+  <section aria-labelledby="h-doors">
+    <h2 id="h-doors">Three doors</h2>
+    <p class="lede">A child cries at the school gate. The school has three doors.</p>
+    <div class="doors" id="doors">
+      <button type="button" class="door door--1" id="door-naughty" data-door="naughty" aria-expanded="false" aria-controls="behind">
+        <span class="door__stage"><span class="door__room"></span><span class="door__leaf"><span class="door__label">Naughty</span></span></span>
+        <span class="door__cap"><span class="status">Closed. Tap to open.</span><span class="pill" hidden>Your guess</span></span>
+      </button>
+      <button type="button" class="door door--2" id="door-phase" data-door="phase" aria-expanded="false" aria-controls="behind">
+        <span class="door__stage"><span class="door__room"></span><span class="door__leaf"><span class="door__label">Just a phase</span></span></span>
+        <span class="door__cap"><span class="status">Closed. Tap to open.</span><span class="pill" hidden>Your guess</span></span>
+      </button>
+      <button type="button" class="door door--3" id="door-referral" data-door="referral" aria-expanded="false" aria-controls="behind">
+        <span class="door__stage"><span class="door__room"></span><span class="door__leaf"><span class="door__label">Needs a referral</span></span></span>
+        <span class="door__cap"><span class="status">Closed. Tap to open.</span><span class="pill" hidden>Your guess</span></span>
+      </button>
     </div>
-    <div class="door" style="background:var(--green)">
-      <strong>03</strong><h3>A disorder</h3>
-      “They may need support.”
+    <p class="hint" id="hint" aria-live="polite">Which door do you think a school most often picks? Tap one. That is your guess.</p>
+    <div class="behind" id="behind" aria-live="polite"></div>
+    <div class="wrapup" id="wrapup" hidden>
+      <h3>So which door does a school pick?</h3>
+      <p>Whichever you guessed, our sources cannot settle it. No source in our set records what Indian schools do after a teacher notices a child’s distress.</p>
+      <p>What we can say is that the rules now ask schools to notice and refer (S1, S2), and that the first person to read the distress is a teacher (S2, S6, S8). In our reading, that teacher’s judgement decides which door opens. The evidence for this is medium.</p>
     </div>
-  </div>
-</section>
+    <button type="button" class="btn" id="reset" hidden>Start again</button>
+  </section>
 
-<section class="panel white">
-  <span class="tag">01 · LIVED EXPERIENCES · S4, S5</span>
-  <h2>What was it like on the line?</h2>
-  <div class="two">
-    <div>
-      <h3>A mother's account — Canada (S4)</h3>
-      A mother described her child's return to nursery after the winter break.
-      Teachers stayed close and adapted activities to help the child participate.
-      <p class="small">This account concerns a child with cerebral palsy; it is not a confirmed case of Separation Anxiety Disorder.</p>
+  <section aria-labelledby="h-arg">
+    <h2 id="h-arg">Our argument</h2>
+    <p class="lede">Clinicians drew the line between what counts as a normal phase and a disorder. Indian rule-makers have now told schools to notice distress and send children on (S1, S2). But the person who first reads a child’s distress is a teacher, not a clinician.</p>
+    <p>Teachers can spot worry but often cannot tell it from normal worry (S8). UK parents say they were blamed and pushed to force attendance (S5). Indian clinic evidence suggests many children whose distress shows up as school avoidance are anxious about school itself, not about leaving home (S7). For them, the label may not fit.</p>
+    <p><strong>A child’s distress should be understood before it is labelled.</strong></p>
+    <h3>How sure are we?</h3>
+    <ul class="strength">
+      <li><span class="level"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong</span><span>Who holds the rules for schools and who drew the line (S1, S2, S3, S6). This covers the rules, not what happens in practice.</span></li>
+      <li><span class="level"><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Medium</span><span>Teachers can spot worry but struggle to place it (S8). Some school distress is not about separation (S7).</span></li>
+      <li><span class="level"><span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Weak</span><span>That blame shapes the response (UK only, S5), and what happens in Indian classrooms.</span></li>
+      <li><span class="level"><span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>Gap</span><span>The child’s own voice. No source in our set records a child’s words.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-poll">
+    <h2 id="h-poll">Who should decide?</h2>
+    <p class="lede">Who should decide whether it is just a phase? Tap one.</p>
+    <div class="choices" id="choices" role="group" aria-label="Who should decide whether it is just a phase">
+      <button type="button" class="choice" id="c-teacher" data-who="Teacher" aria-pressed="false">Teacher</button>
+      <button type="button" class="choice" id="c-counsellor" data-who="Counsellor" aria-pressed="false">Counsellor</button>
+      <button type="button" class="choice" id="c-clinician" data-who="Clinician" aria-pressed="false">Clinician</button>
+      <button type="button" class="choice" id="c-parent" data-who="Parent" aria-pressed="false">Parent</button>
+      <button type="button" class="choice" id="c-child" data-who="The child" aria-pressed="false">The child</button>
     </div>
-    <div>
-      <h3>When schools see refusal — UK (S5)</h3>
-      <div class="stats">
-        <div class="stat"><strong>60%</strong><span class="small">Reported being blamed</span></div>
-        <div class="stat"><strong>68%</strong><span class="small">Reported criticism of the child's attitude</span></div>
-        <div class="stat"><strong>43%</strong><span class="small">Encouraged to force attendance</span></div>
-        <div class="stat"><strong>96%</strong><span class="small">Said forcing attendance did not help or worsened things</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="callout"><strong>Question:</strong> Does the way adults interpret a child's distress change the support that child receives?</div>
-  <p class="small">S5 figures relate to UK parent experiences, not Indian schools.</p>
-</section>
+    <div class="pollnote" id="pollnote" aria-live="polite" hidden></div>
+    <p class="muted">This poll is your own opinion. It is not evidence, and your pick stays on this device.</p>
+  </section>
 
-<section class="panel green">
-  <span class="tag">02 · AUTHORITY · S1, S2, S3, S6</span>
-  <h2>Whose authority?</h2>
-  <h3>The school is the doorkeeper, not the judge.</h3>
-  <div class="grid">
-    <div><h3>Teachers</h3>Notice distress, offer classroom support and raise concerns.</div>
-    <div><h3>NCERT (2024)</h3>Provides guidance on recognising and supporting separation anxiety in schools.</div>
-    <div><h3>Supreme Court (2025)</h3>Establishes school mental-health responsibilities and referral systems.</div>
-  </div>
-  <div class="callout">
-    <h3>Clinicians</h3>
-    Assess symptoms and make clinical diagnoses.
-    <br><strong>The distinction:</strong> Schools notice, support and refer. Qualified professionals diagnose.
-  </div>
-  <p class="small">The Supreme Court guidelines concern suicide prevention and school mental-health responsibilities, not separation anxiety specifically.</p>
-</section>
+  <section aria-labelledby="h-src">
+    <h2 id="h-src">Where our evidence comes from</h2>
+    <p class="lede">Our question is about Indian schools, but only three of our eight sources are Indian. They have a filled tag. The rest come from the UK, the US, Canada, Australia and the WHO.</p>
+    <ul class="srcs">
+      <li><span class="chip in">S1</span><span>Supreme Court of India, <i>Sukdeb Saha v. State of A.P.</i> (2025)<small>Institutional and legal · India</small></span></li>
+      <li><span class="chip in">S2</span><span>NCERT Manodarpan Cell, <i>A Guide for Teachers</i> (2024)<small>Institutional · India</small></span></li>
+      <li><span class="chip">S3</span><span>WHO, ICD-11, 6B05 (2025)<small>Professional and expert · International</small></span></li>
+      <li><span class="chip">S4</span><span>A. Krishna, Today’s Parent (2014)<small>First-person · Canada</small></span></li>
+      <li><span class="chip">S5</span><span>F. Morgan, Square Peg, Whole School SEND (2021)<small>Collective advocacy · UK</small></span></li>
+      <li><span class="chip">S6</span><span>Feriante et al., StatPearls (2026)<small>Professional and expert · US</small></span></li>
+      <li><span class="chip in">S7</span><span>Yadav et al., Ind Psychiatry J (2024)<small>Analysis · India · disagrees with our first reading</small></span></li>
+      <li><span class="chip">S8</span><span>Headley &amp; Campbell, AJTE (2013)<small>Analysis · Australia · disagrees with our first reading</small></span></li>
+    </ul>
+    <p class="note">Content note. S1 is a ruling on student suicide prevention. We use it only to show what schools must have in place.</p>
+  </section>
 
-<section class="panel yellow">
-  <span class="tag">03 · DEFINITIONS · S3, S5, S6, S7, S8</span>
-  <h2>Who drew the line?</h2>
-  <h3>When does normal separation fear become a disorder?</h3>
-  <div class="callout">
-    <h3>WHO's ICD-11 (S3)</h3>
-    Separation Anxiety Disorder involves fear or anxiety about separation that is excessive in relation to developmental stage.
-    <br><strong>Four weeks:</strong> the minimum duration requirement for children.
-  </div>
-  <div class="grid">
-    <div><h3>Who applies it?</h3>A survey of 315 Australian teachers found difficulty distinguishing normal from excessive anxiety (S8).</div>
-    <div><h3>Who challenges it?</h3>UK parent campaigners challenge the term “school refusal” (S5).</div>
-    <div><h3>What does Indian research show?</h3>School avoidance can have different functions; social or evaluative anxiety was most common in one small clinical sample (S7).</div>
-  </div>
-  <div class="callout"><strong>Who is missing?</strong> Children's own perspectives and more direct accounts from Indian classrooms.</div>
-</section>
-
-<section class="panel pink">
-  <span class="tag">04 · CHANGING INTERPRETATIONS · S1, S2, S5, S7</span>
-  <h2>Who is moving it?</h2>
-  <div class="grid">
-    <div><h3>Rule-makers</h3>NCERT and the Supreme Court push for recognition and school mental-health support.</div>
-    <div><h3>Parent groups</h3>UK campaigners challenge the label “school refusal”.</div>
-    <div><h3>Researchers</h3>Indian research shows that school avoidance can have multiple functions.</div>
-  </div>
-  <div class="callout"><strong>Still missing:</strong> Children's voices and evidence from everyday Indian classroom experiences.</div>
-</section>
-
-<section class="panel purple">
-  <span class="tag">05 · OUR ARGUMENT</span>
-  <h2>Who decides whether it is “just a phase”?</h2>
-  Clinicians define the boundary between normal separation fear and a disorder. Institutions establish expectations for school support, but teachers are often the first to interpret a child's behaviour.
-  <p>Recognising distress does not always mean understanding its cause. School avoidance can have different explanations, and not every child who struggles to attend school has separation anxiety.</p>
-  <div class="callout"><strong>A child's distress should be understood before it is labelled.</strong></div>
-  <h3>How strong is our evidence?</h3>
-  <div class="evidence">
-    <div><strong>STRONG</strong><span class="small">Clinical definitions and institutional responsibilities.</span></div>
-    <div><strong>MODERATE</strong><span class="small">Teacher understanding and school distress.</span></div>
-    <div><strong>LIMITED</strong><span class="small">Everyday Indian classroom experiences.</span></div>
-    <div><strong>MISSING</strong><span class="small">Children's own voices.</span></div>
-  </div>
-</section>
-
-<section class="panel yellow poll">
-  <h2>Who should have a say?</h2>
-  <p>Place your vote. Who should have a say in understanding a child's distress?</p>
-  <button onclick="vote('Teacher')">Teacher</button>
-  <button onclick="vote('School counsellor')">School counsellor</button>
-  <button onclick="vote('Clinician')">Clinician</button>
-  <button onclick="vote('Parent')">Parent</button>
-  <button onclick="vote('The child')">The child</button>
-  <div id="thanks" aria-live="polite"></div>
-</section>
-
-<section class="panel white">
-  <h2>Sources</h2>
-  <p class="small">S1. Supreme Court of India (2025), Sukdeb Saha v. State of Andhra Pradesh & Ors., 2025 INSC 893.</p>
-  <p class="small">S2. NCERT (2024), Promoting Mental Health and Well-being in School: A Guide for Teachers.</p>
-  <p class="small">S3. WHO, ICD-11, 6B05: Separation Anxiety Disorder.</p>
-  <p class="small">S4. Anchel Krishna, Separation anxiety after the winter break?, Today's Parent.</p>
-  <p class="small">S5. Fran Morgan, Please can we banish the term “school refusal”?, Square Peg / Whole School SEND (2021).</p>
-  <p class="small">S6. Feriante et al., Separation Anxiety Disorder, StatPearls (2026).</p>
-  <p class="small">S7. Yadav et al. (2024), Functional analysis of school refusal: An exploratory study in the Indian context.</p>
-  <p class="small">S8. Headley & Campbell (2013), Teachers' Knowledge of Anxiety and Identification of Excessive Anxiety in Children.</p>
-</section>
-
+  <footer>
+    <span>Dividing Practices · PSYC334(B) Introduction to Clinical Psychology</span>
+    <span>Group 4: Maya Achaia, Rakshitaasai Karthinarayanan, Vedant Khanduja, Tannvi Sood, Manvi Yadav, Jaimon Paul</span>
+  </footer>
 </main>
 
-<footer>
-  <h3>A child's distress deserves understanding, not a label.</h3>
-  <p class="small">It's S.A.D. but true · Dividing Practices</p>
-</footer>
-
 <script>
-function vote(choice) {
-  document.getElementById('thanks').textContent =
-    'Thank you! You chose: ' + choice + '.';
-}
+(function () {
+  var INDIA = ["S1", "S2", "S7"];
+  var DOORS = {
+    naughty: {
+      name: "Naughty", cls: "door--1",
+      paras: [
+        "The school reads the child’s distress as bad behaviour. UK parent campaigners say the word “refusal” makes distress sound like a choice (S5).",
+        "In a survey of UK parents reported by that campaign group, parenting was blamed in 60% of cases and 43% of parents were encouraged to force attendance. In 96% of cases, forcing attendance did not help or made things worse (S5)."
+      ],
+      cant: "This is a UK advocacy source, and the survey’s year and sample are not shown. No Indian source in our set shows teachers disciplining separation distress.",
+      src: ["S5"]
+    },
+    phase: {
+      name: "Just a phase", cls: "door--2",
+      paras: [
+        "Separation fear is normal in small children and can come back when they start school (S6). The question is when it goes beyond normal.",
+        "Clinicians drew that line. The WHO defines separation anxiety disorder as fear of separation that is excessive for the child’s stage of development (S3). In children the symptoms must last at least four weeks (S3, S6).",
+        "Teachers have to apply the line. In a survey of 315 Australian primary teachers, many could spot excessive anxiety but struggled to tell it from normal worry (S8)."
+      ],
+      cant: "The manual records the outcome, not who argued for it. The teacher survey is Australian and about anxiety in general, not separation.",
+      src: ["S3", "S6", "S8"]
+    },
+    referral: {
+      name: "Needs a referral", cls: "door--3",
+      paras: [
+        "Schools cannot diagnose. They can send a child to a psychologist or psychiatrist (S6).",
+        "Indian schools must now have a counsellor if they have 100 or more students, or an outside referral link if smaller. They also need a written referral protocol and staff training twice a year (S1). NCERT’s 2024 guide for teachers names separation anxiety and suggests classroom strategies (S2)."
+      ],
+      cant: "S1 is a ruling on student suicide prevention and never mentions separation anxiety. We cannot show how schools use S1 or S2 in practice.",
+      src: ["S1", "S2", "S6"]
+    }
+  };
+  var ORDER = ["naughty", "phase", "referral"];
+  var state = { guess: null, open: {}, seen: {} };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var behind = document.getElementById("behind");
+  var hint = document.getElementById("hint");
+  var wrapup = document.getElementById("wrapup");
+  var reset = document.getElementById("reset");
+
+  function renderDoors() {
+    var openCount = 0, seenCount = 0;
+    ORDER.forEach(function (id) {
+      var b = document.getElementById("door-" + id);
+      var isOpen = !!state.open[id];
+      if (isOpen) openCount++;
+      if (state.seen[id]) seenCount++;
+      b.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      b.querySelector(".status").textContent = isOpen ? "Open. Tap to close." : "Closed. Tap to open.";
+      b.querySelector(".pill").hidden = state.guess !== id;
+    });
+
+    behind.textContent = "";
+    if (!openCount) {
+      behind.appendChild(el("p", "empty", "Nothing is open yet. The evidence behind each door appears here."));
+    }
+    ORDER.forEach(function (id) {
+      if (!state.open[id]) return;
+      var d = DOORS[id];
+      var card = el("article", "evidence " + d.cls);
+      card.appendChild(el("h3", null, "Behind the door: " + d.name));
+      d.paras.forEach(function (t) { card.appendChild(el("p", null, t)); });
+      var cant = el("p", "cant");
+      cant.appendChild(el("b", null, "What this cannot tell us. "));
+      cant.appendChild(document.createTextNode(d.cant));
+      card.appendChild(cant);
+      var chips = el("div", "chips");
+      d.src.forEach(function (s) { chips.appendChild(el("span", "chip" + (INDIA.indexOf(s) > -1 ? " in" : ""), s)); });
+      card.appendChild(chips);
+      behind.appendChild(card);
+    });
+
+    if (!state.guess) {
+      hint.textContent = "Which door do you think a school most often picks? Tap one. That is your guess.";
+    } else if (seenCount < 3) {
+      hint.textContent = "You guessed “" + DOORS[state.guess].name + "”. Open the other doors to see what sits behind them.";
+    } else {
+      hint.textContent = "You guessed “" + DOORS[state.guess].name + "”. All three doors have been opened.";
+    }
+    wrapup.hidden = seenCount < 3;
+    reset.hidden = !state.guess;
+  }
+
+  document.getElementById("doors").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-door]");
+    if (!b) return;
+    var id = b.getAttribute("data-door");
+    if (!state.guess) state.guess = id;
+    state.open[id] = !state.open[id];
+    if (state.open[id]) state.seen[id] = true;
+    renderDoors();
+  });
+  reset.addEventListener("click", function () {
+    state = { guess: null, open: {}, seen: {} };
+    renderDoors();
+  });
+  renderDoors();
+
+  /* poll: the pick is kept in this browser only */
+  var KEY = "sad-who-decides";
+  var REPLY = {
+    "Teacher": "In our reading, a teacher already decides, because the teacher is the first to read the behaviour (S2, S6, S8).",
+    "Counsellor": "Indian schools with 100 or more students must now have a counsellor, and smaller schools need a referral link (S1). We cannot show how often children reach one.",
+    "Clinician": "Clinicians hold the diagnosis, and schools cannot diagnose (S3, S6). A clinician only sees the children a school sends.",
+    "Parent": "Parents are the voice in our UK campaign source, where they report being blamed (S5). We found no Indian parent account.",
+    "The child": "No source in our set records a child’s words. We cannot say how a child would be asked."
+  };
+  var note = document.getElementById("pollnote");
+  var choices = Array.prototype.slice.call(document.querySelectorAll(".choice"));
+
+  function store(v) {
+    try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (err) {}
+  }
+  function load() {
+    try { return localStorage.getItem(KEY); } catch (err) { return null; }
+  }
+  function renderPoll(pick) {
+    choices.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-who") === pick ? "true" : "false"); });
+    note.textContent = "";
+    if (!pick || !REPLY[pick]) { note.hidden = true; return; }
+    note.appendChild(el("p", null, "You picked “" + pick + "”. " + REPLY[pick]));
+    note.appendChild(el("p", null, "Of these five, only the child has no recorded voice in our eight sources."));
+    var clear = el("button", "btn", "Clear my pick");
+    clear.type = "button";
+    clear.id = "clear-pick";
+    clear.addEventListener("click", function () { store(null); renderPoll(null); });
+    note.appendChild(clear);
+    note.hidden = false;
+  }
+  choices.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var who = c.getAttribute("data-who");
+      store(who);
+      renderPoll(who);
+    });
+  });
+  renderPoll(load());
+})();
 </script>
-</body>
-</html>
+
+</body></html>
