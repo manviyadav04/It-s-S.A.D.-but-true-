@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's S.A.D. but true | Dividing Practices</title>
+<style>
+:root {
+  --ink:#263746; --pink:#f1d5d9; --yellow:#f5e2b9;
+  --green:#d5e4d9; --purple:#e4dced; --cream:#fffaf1;
+  --muted:#66727a;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:Arial, sans-serif; line-height:1.65;
+}
+header {
+  padding:65px 22px 48px; text-align:center;
+  background:linear-gradient(135deg,#f4dedc,#f7e9ca,#dce9df);
+}
+header .eyebrow {
+  text-transform:uppercase; letter-spacing:3px;
+  font-size:12px; font-weight:bold;
+}
+h1 {font-size:clamp(38px,8vw,76px); line-height:1.05; margin:18px 0}
+header p {font-size:clamp(18px,3vw,25px); font-style:italic}
+header .intro {max-width:720px; margin:25px auto 0}
+main {max-width:1050px; margin:auto; padding:25px 18px}
+h2 {font-size:25px; line-height:1.2; margin:0 0 12px}
+h3 {font-size:17px; margin:18px 0 5px}
+p {margin:8px 0}
+.small {font-size:13px;color:var(--muted)}
+.panel {
+  border-radius:19px; padding:25px; margin:20px 0;
+  border:1px solid #e6ded3;
+}
+.green {background:var(--green)}
+.yellow {background:var(--yellow)}
+.pink {background:var(--pink)}
+.purple {background:var(--purple)}
+.white {background:#fff}
+.tag {
+  display:inline-block; font-size:12px; font-weight:bold;
+  letter-spacing:1px; background:#ffffffa8;
+  border-radius:20px; padding:5px 11px; margin-bottom:10px;
+}
+.doors,.grid,.stats,.evidence {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:13px;
+}
+.door,.stat,.evidence div {
+  background:#ffffffa8; border-radius:14px; padding:17px;
+}
+.door strong {font-size:25px;display:block}
+.number {font-size:12px;font-weight:bold;letter-spacing:1px}
+.stats {grid-template-columns:repeat(4,1fr);text-align:center}
+.stat strong {font-size:35px;color:#a45d6b;display:block}
+.two {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.evidence {grid-template-columns:repeat(4,1fr)}
+.evidence strong {display:block;margin-bottom:7px}
+.callout {
+  background:#fff8f0; border-left:5px solid #bd8a8c;
+  padding:15px 18px; border-radius:8px; margin-top:18px;
+}
+.poll button {
+  border:1px solid #b8aab4; border-radius:30px;
+  background:#fff; color:var(--ink); padding:11px 17px;
+  margin:5px; cursor:pointer; font-size:14px;
+}
+.poll button:hover,.poll button:focus {background:var(--purple)}
+#thanks {font-weight:bold;margin-top:12px}
+footer {text-align:center;padding:30px 18px;background:#e9e1d8}
+a {color:#425e70}
+@media(max-width:650px) {
+ .doors,.grid,.stats {grid-template-columns:repeat(2,1fr)}
+ .two {grid-template-columns:1fr}
+ .evidence {grid-template-columns:repeat(2,1fr)}
+ .panel {padding:19px}
+}
+@media(max-width:390px) {
+ .doors,.stats {grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">An exploration of mental health, schools and labels</div>
+  <h1>DIVIDING<br>PRACTICES</h1>
+  <p>Who decides it's “just a phase”?</p>
+  <div class="intro">
+    A child cries, clings to their parent and struggles to enter school.
+    But how is this behaviour understood?
+  </div>
+</header>
+
+<main>
+
+<section class="panel white">
+  <span class="tag">THE THREE INTERPRETATIONS</span>
+  <div class="doors">
+    <div class="door" style="background:var(--pink)">
+      <strong>01</strong><h3>Bad behaviour</h3>
+      “The child is being difficult.”
+    </div>
+    <div class="door" style="background:var(--yellow)">
+      <strong>02</strong><h3>A phase</h3>
+      “They will grow out of it.”
+    </div>
+    <div class="door" style="background:var(--green)">
+      <strong>03</strong><h3>A disorder</h3>
+      “They may need support.”
+    </div>
+  </div>
+</section>
+
+<section class="panel white">
+  <span class="tag">01 · LIVED EXPERIENCES · S4, S5</span>
+  <h2>What was it like on the line?</h2>
+  <div class="two">
+    <div>
+      <h3>A mother's account — Canada (S4)</h3>
+      A mother described her child's return to nursery after the winter break.
+      Teachers stayed close and adapted activities to help the child participate.
+      <p class="small">This account concerns a child with cerebral palsy; it is not a confirmed case of Separation Anxiety Disorder.</p>
+    </div>
+    <div>
+      <h3>When schools see refusal — UK (S5)</h3>
+      <div class="stats">
+        <div class="stat"><strong>60%</strong><span class="small">Reported being blamed</span></div>
+        <div class="stat"><strong>68%</strong><span class="small">Reported criticism of the child's attitude</span></div>
+        <div class="stat"><strong>43%</strong><span class="small">Encouraged to force attendance</span></div>
+        <div class="stat"><strong>96%</strong><span class="small">Said forcing attendance did not help or worsened things</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><strong>Question:</strong> Does the way adults interpret a child's distress change the support that child receives?</div>
+  <p class="small">S5 figures relate to UK parent experiences, not Indian schools.</p>
+</section>
+
+<section class="panel green">
+  <span class="tag">02 · AUTHORITY · S1, S2, S3, S6</span>
+  <h2>Whose authority?</h2>
+  <h3>The school is the doorkeeper, not the judge.</h3>
+  <div class="grid">
+    <div><h3>Teachers</h3>Notice distress, offer classroom support and raise concerns.</div>
+    <div><h3>NCERT (2024)</h3>Provides guidance on recognising and supporting separation anxiety in schools.</div>
+    <div><h3>Supreme Court (2025)</h3>Establishes school mental-health responsibilities and referral systems.</div>
+  </div>
+  <div class="callout">
+    <h3>Clinicians</h3>
+    Assess symptoms and make clinical diagnoses.
+    <br><strong>The distinction:</strong> Schools notice, support and refer. Qualified professionals diagnose.
+  </div>
+  <p class="small">The Supreme Court guidelines concern suicide prevention and school mental-health responsibilities, not separation anxiety specifically.</p>
+</section>
+
+<section class="panel yellow">
+  <span class="tag">03 · DEFINITIONS · S3, S5, S6, S7, S8</span>
+  <h2>Who drew the line?</h2>
+  <h3>When does normal separation fear become a disorder?</h3>
+  <div class="callout">
+    <h3>WHO's ICD-11 (S3)</h3>
+    Separation Anxiety Disorder involves fear or anxiety about separation that is excessive in relation to developmental stage.
+    <br><strong>Four weeks:</strong> the minimum duration requirement for children.
+  </div>
+  <div class="grid">
+    <div><h3>Who applies it?</h3>A survey of 315 Australian teachers found difficulty distinguishing normal from excessive anxiety (S8).</div>
+    <div><h3>Who challenges it?</h3>UK parent campaigners challenge the term “school refusal” (S5).</div>
+    <div><h3>What does Indian research show?</h3>School avoidance can have different functions; social or evaluative anxiety was most common in one small clinical sample (S7).</div>
+  </div>
+  <div class="callout"><strong>Who is missing?</strong> Children's own perspectives and more direct accounts from Indian classrooms.</div>
+</section>
+
+<section class="panel pink">
+  <span class="tag">04 · CHANGING INTERPRETATIONS · S1, S2, S5, S7</span>
+  <h2>Who is moving it?</h2>
+  <div class="grid">
+    <div><h3>Rule-makers</h3>NCERT and the Supreme Court push for recognition and school mental-health support.</div>
+    <div><h3>Parent groups</h3>UK campaigners challenge the label “school refusal”.</div>
+    <div><h3>Researchers</h3>Indian research shows that school avoidance can have multiple functions.</div>
+  </div>
+  <div class="callout"><strong>Still missing:</strong> Children's voices and evidence from everyday Indian classroom experiences.</div>
+</section>
+
+<section class="panel purple">
+  <span class="tag">05 · OUR ARGUMENT</span>
+  <h2>Who decides whether it is “just a phase”?</h2>
+  Clinicians define the boundary between normal separation fear and a disorder. Institutions establish expectations for school support, but teachers are often the first to interpret a child's behaviour.
+  <p>Recognising distress does not always mean understanding its cause. School avoidance can have different explanations, and not every child who struggles to attend school has separation anxiety.</p>
+  <div class="callout"><strong>A child's distress should be understood before it is labelled.</strong></div>
+  <h3>How strong is our evidence?</h3>
+  <div class="evidence">
+    <div><strong>STRONG</strong><span class="small">Clinical definitions and institutional responsibilities.</span></div>
+    <div><strong>MODERATE</strong><span class="small">Teacher understanding and school distress.</span></div>
+    <div><strong>LIMITED</strong><span class="small">Everyday Indian classroom experiences.</span></div>
+    <div><strong>MISSING</strong><span class="small">Children's own voices.</span></div>
+  </div>
+</section>
+
+<section class="panel yellow poll">
+  <h2>Who should have a say?</h2>
+  <p>Place your vote. Who should have a say in understanding a child's distress?</p>
+  <button onclick="vote('Teacher')">Teacher</button>
+  <button onclick="vote('School counsellor')">School counsellor</button>
+  <button onclick="vote('Clinician')">Clinician</button>
+  <button onclick="vote('Parent')">Parent</button>
+  <button onclick="vote('The child')">The child</button>
+  <div id="thanks" aria-live="polite"></div>
+</section>
+
+<section class="panel white">
+  <h2>Sources</h2>
+  <p class="small">S1. Supreme Court of India (2025), Sukdeb Saha v. State of Andhra Pradesh & Ors., 2025 INSC 893.</p>
+  <p class="small">S2. NCERT (2024), Promoting Mental Health and Well-being in School: A Guide for Teachers.</p>
+  <p class="small">S3. WHO, ICD-11, 6B05: Separation Anxiety Disorder.</p>
+  <p class="small">S4. Anchel Krishna, Separation anxiety after the winter break?, Today's Parent.</p>
+  <p class="small">S5. Fran Morgan, Please can we banish the term “school refusal”?, Square Peg / Whole School SEND (2021).</p>
+  <p class="small">S6. Feriante et al., Separation Anxiety Disorder, StatPearls (2026).</p>
+  <p class="small">S7. Yadav et al. (2024), Functional analysis of school refusal: An exploratory study in the Indian context.</p>
+  <p class="small">S8. Headley & Campbell (2013), Teachers' Knowledge of Anxiety and Identification of Excessive Anxiety in Children.</p>
+</section>
+
+</main>
+
+<footer>
+  <h3>A child's distress deserves understanding, not a label.</h3>
+  <p class="small">It's S.A.D. but true · Dividing Practices</p>
+</footer>
+
+<script>
+function vote(choice) {
+  document.getElementById('thanks').textContent =
+    'Thank you! You chose: ' + choice + '.';
+}
+</script>
+</body>
+</html>
